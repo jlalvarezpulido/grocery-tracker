@@ -1,0 +1,39 @@
+{{define "content"}}
+<h1>Add purchases</h1>
+<p class="muted">Enter one receipt: the store and date once, then each item. New products and stores are created automatically. The price is what you paid for the whole line (e.g. 2 lb of apples for 3.98).</p>
+
+<form method="post" action="/purchases" class="card" id="receipt">
+  <div class="row">
+    <label>Date <input type="date" name="date" value="{{.Date}}" required></label>
+    <label class="grow">Store
+      <input type="text" name="store" value="{{.Store}}" list="store-list" required autocomplete="off" placeholder="e.g. Costco">
+    </label>
+  </div>
+
+  <table class="items">
+    <thead><tr><th>Product</th><th>Qty</th><th>Unit</th><th>Price paid</th><th>Notes</th><th></th></tr></thead>
+    <tbody id="item-rows">
+    {{range .Rows}}
+      <tr class="item">
+        <td><input type="text" name="product" value="{{.Product}}" list="product-list" autocomplete="off" placeholder="e.g. Whole milk"></td>
+        <td><input type="text" name="qty" value="{{.Qty}}" inputmode="decimal" placeholder="1" class="short"></td>
+        <td><input type="text" name="unit" value="{{.Unit}}" list="unit-list" placeholder="each" class="short"></td>
+        <td><input type="text" name="price" value="{{.Price}}" inputmode="decimal" placeholder="0.00" class="short"></td>
+        <td><input type="text" name="notes" value="{{.Notes}}" placeholder="brand, sale…"></td>
+        <td><button type="button" class="link remove-row" title="Remove this item" aria-label="Remove this item">✕</button></td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  <p class="muted small">Unit only matters for a new product; existing products keep their unit (shown automatically).</p>
+  <div class="row">
+    <button type="button" class="btn" id="add-row">+ Another item</button>
+    <span class="grow"></span>
+    <button type="submit" class="btn primary">Save purchases</button>
+  </div>
+</form>
+
+<datalist id="product-list">{{range .Products}}<option value="{{.Name}}" data-unit="{{.Unit}}"></option>{{end}}</datalist>
+<datalist id="store-list">{{range .Stores}}<option value="{{.Name}}"></option>{{end}}</datalist>
+<datalist id="unit-list">{{range .Units}}<option value="{{.}}"></option>{{end}}</datalist>
+{{end}}

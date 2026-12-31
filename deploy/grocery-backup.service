@@ -1,0 +1,13 @@
+[Unit]
+Description=Back up the grocery price tracker database
+
+[Service]
+Type=oneshot
+User=grocery
+Group=grocery
+ExecStart=/opt/grocery/grocery-tracker backup -db /var/lib/grocery/grocery.db -dir /var/lib/grocery/backups -keep 14
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/grocery

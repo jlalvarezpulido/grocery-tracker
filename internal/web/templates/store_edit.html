@@ -1,0 +1,11 @@
+{{define "content"}}
+<h1>Edit store</h1>
+<form method="post" action="/stores/{{.S.ID}}" class="card stack">
+  <label>Name <input type="text" name="name" value="{{.S.Name}}" required></label>
+  <label>Location <input type="text" name="location" value="{{.S.Location}}"></label>
+  <div class="row">
+    <button type="submit" class="btn primary">Save</button>
+    <a href="/stores">Cancel</a>
+  </div>
+</form>
+{{end}}

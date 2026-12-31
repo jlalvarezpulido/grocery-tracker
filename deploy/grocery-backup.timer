@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly backup of the grocery price tracker database
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

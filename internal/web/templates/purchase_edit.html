@@ -1,0 +1,27 @@
+{{define "content"}}
+<h1>Edit purchase</h1>
+<form method="post" action="/purchases/{{.P.ID}}" class="card stack">
+  <label>Date <input type="date" name="date" value="{{.P.Date}}" required></label>
+  <label>Product
+    <select name="product_id" required>
+      {{range .Products}}<option value="{{.ID}}" {{if eq .ID $.P.ProductID}}selected{{end}}>{{.Name}} ({{.Unit}})</option>{{end}}
+    </select>
+  </label>
+  <label>Store
+    <select name="store_id" required>
+      {{range .Stores}}<option value="{{.ID}}" {{if eq .ID $.P.StoreID}}selected{{end}}>{{.Name}}</option>{{end}}
+    </select>
+  </label>
+  <label>Quantity <input type="text" name="qty" value="{{.Qty}}" inputmode="decimal" required></label>
+  <label>Price paid <input type="text" name="price" value="{{.Price}}" inputmode="decimal" required></label>
+  <label>Notes <input type="text" name="notes" value="{{.P.Notes}}"></label>
+  <div class="row">
+    <button type="submit" class="btn primary">Save</button>
+    <a href="/products/{{.P.ProductID}}">Cancel</a>
+  </div>
+</form>
+<form method="post" action="/purchases/{{.P.ID}}/delete" data-confirm="Delete this purchase?">
+  <input type="hidden" name="back" value="/products/{{.P.ProductID}}">
+  <button class="btn danger" type="submit">Delete purchase</button>
+</form>
+{{end}}

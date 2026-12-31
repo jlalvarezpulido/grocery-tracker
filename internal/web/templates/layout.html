@@ -1,0 +1,32 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · Grocery Prices</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">🛒 Grocery Prices</a>
+  <nav>
+    <a href="/" {{if eq .Path "/"}}class="active"{{end}}>Dashboard</a>
+    <a href="/purchases" {{if and (hasPrefix .Path "/purchases") (ne .Path "/purchases/new")}}class="active"{{end}}>Purchases</a>
+    <a href="/products" {{if hasPrefix .Path "/products"}}class="active"{{end}}>Products</a>
+    <a href="/stores" {{if hasPrefix .Path "/stores"}}class="active"{{end}}>Stores</a>
+    <a class="btn primary" href="/purchases/new">+ Add purchases</a>
+    <button type="button" class="btn theme-toggle" id="theme-toggle" hidden title="Switch theme"></button>
+  </nav>
+</header>
+<main>
+  {{with .Msg}}<div class="flash">{{.}}</div>{{end}}
+  {{with .Errors}}<div class="errors"><strong>Please fix:</strong><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+  {{template "content" .}}
+</main>
+<footer><a href="/export.csv">Export all purchases (CSV)</a></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>{{end}}

@@ -1,0 +1,54 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+{{if not .Recent}}
+<div class="card empty">
+  <p>No purchases yet. Start by entering a receipt: pick the store and date, then add each item with its quantity and the price you paid.</p>
+  <p><a class="btn primary" href="/purchases/new">+ Add your first purchases</a></p>
+</div>
+{{else}}
+<div class="tiles">
+  <div class="tile"><span class="label">Products tracked</span><span class="value">{{.Products}}</span></div>
+  <div class="tile"><span class="label">Went up last time</span><span class="value"><span class="up">▲</span> {{.Ups}}</span></div>
+  <div class="tile"><span class="label">Went down last time</span><span class="value"><span class="down">▼</span> {{.Downs}}</span></div>
+</div>
+
+<div class="grid2">
+<section class="card">
+  <h2>Price watch</h2>
+  <p class="muted small">Latest unit price of each product vs the purchase before it.</p>
+  <table>
+    <thead><tr><th>Product</th><th class="num">Latest</th><th class="num">Change</th><th class="num">Lowest seen</th></tr></thead>
+    <tbody>
+    {{range .Watched}}
+      <tr>
+        <td><a href="/products/{{.ID}}">{{.Name}}</a><div class="muted small">{{shortDate .LatestDate}}</div></td>
+        <td class="num">{{unitPrice .LatestUnit}}<span class="muted small">/{{.Unit}}</span></td>
+        <td class="num">{{change .}}</td>
+        <td class="num">{{unitPrice .MinUnit}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  <p><a href="/products">All products →</a></p>
+</section>
+
+<section class="card">
+  <h2>Recent purchases</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Item</th><th>Store</th><th class="num">Paid</th></tr></thead>
+    <tbody>
+    {{range .Recent}}
+      <tr>
+        <td class="nowrap">{{.Date}}</td>
+        <td><a href="/products/{{.ProductID}}">{{.ProductName}}</a> <span class="muted small">× {{qty .Quantity}} {{.ProductUnit}}</span></td>
+        <td>{{.StoreName}}</td>
+        <td class="num">{{money .PriceCents}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  <p><a href="/purchases">All purchases →</a></p>
+</section>
+</div>
+{{end}}
+{{end}}

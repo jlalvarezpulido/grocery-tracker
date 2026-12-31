@@ -1,0 +1,60 @@
+{{define "content"}}
+<div class="row">
+  <h1 class="grow">{{.P.Name}} <span class="muted small">per {{.P.Unit}}{{with .P.Category}} · {{.}}{{end}}</span></h1>
+  <a class="btn" href="/products/{{.P.ID}}/edit">Edit product</a>
+</div>
+
+{{if .Stats.Count}}
+<div class="tiles">
+  <div class="tile"><span class="label">Latest ({{shortDate .Stats.LatestDate}})</span><span class="value">{{unitPrice .Stats.LatestUnit}}</span><span class="small">{{change .Stats}}</span></div>
+  <div class="tile"><span class="label">Lowest</span><span class="value">{{unitPrice .Stats.MinUnit}}</span></div>
+  <div class="tile"><span class="label">Average</span><span class="value">{{unitPrice .Stats.AvgUnit}}</span></div>
+  <div class="tile"><span class="label">Highest</span><span class="value">{{unitPrice .Stats.MaxUnit}}</span></div>
+  {{with index .ByStore 0}}<div class="tile"><span class="label">Cheapest store (avg)</span><span class="value">{{.StoreName}}</span><span class="small muted">{{unitPrice .AvgUnit}}/{{$.P.Unit}}</span></div>{{end}}
+</div>
+
+<section class="card">
+  <h2>Unit price over time</h2>
+  {{.Chart}}
+</section>
+
+<div class="grid2">
+<section class="card">
+  <h2>By store</h2>
+  <table>
+    <thead><tr><th>Store</th><th class="num">Avg</th><th class="num">Lowest</th><th class="num">Latest</th><th class="num">Bought</th></tr></thead>
+    <tbody>
+    {{range .ByStore}}
+      <tr><td>{{.StoreName}}</td><td class="num">{{unitPrice .AvgUnit}}</td><td class="num">{{unitPrice .MinUnit}}</td>
+          <td class="num">{{unitPrice .LatestUnit}} <span class="muted small">{{.LatestDate}}</span></td><td class="num">{{.Count}}×</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>History</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Store</th><th class="num">Qty</th><th class="num">Paid</th><th class="num">Unit price</th><th></th></tr></thead>
+    <tbody>
+    {{range .History}}
+      <tr>
+        <td class="nowrap">{{.Date}}</td><td>{{.StoreName}}{{with .Notes}} <span class="muted small">· {{.}}</span>{{end}}</td>
+        <td class="num">{{qty .Quantity}}</td><td class="num">{{money .PriceCents}}</td>
+        <td class="num">{{unitPrice .UnitPriceCents}}</td>
+        <td class="actions"><a href="/purchases/{{.ID}}/edit">Edit</a></td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+</div>
+{{else}}
+<div class="card empty">
+  <p>No purchases of this product yet.</p>
+  <form method="post" action="/products/{{.P.ID}}/delete" data-confirm="Delete {{.P.Name}}?">
+    <button class="btn danger" type="submit">Delete product</button>
+  </form>
+</div>
+{{end}}
+{{end}}

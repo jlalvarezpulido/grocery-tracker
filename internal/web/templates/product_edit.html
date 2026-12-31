@@ -1,0 +1,16 @@
+{{define "content"}}
+<h1>Edit product</h1>
+<form method="post" action="/products/{{.P.ID}}" class="card stack">
+  <label>Name <input type="text" name="name" value="{{.P.Name}}" required></label>
+  <label>Category <input type="text" name="category" value="{{.P.Category}}" placeholder="e.g. Dairy, Produce"></label>
+  <label>Unit <input type="text" name="unit" value="{{.P.Unit}}" placeholder="each, lb, gal…"></label>
+  <p class="muted small">Changing the unit does not convert existing quantities.</p>
+  <div class="row">
+    <button type="submit" class="btn primary">Save</button>
+    <a href="/products/{{.P.ID}}">Cancel</a>
+  </div>
+</form>
+<form method="post" action="/products/{{.P.ID}}/delete" data-confirm="Delete {{.P.Name}}? Only possible when it has no purchases.">
+  <button class="btn danger" type="submit">Delete product</button>
+</form>
+{{end}}

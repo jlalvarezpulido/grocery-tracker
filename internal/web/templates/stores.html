@@ -1,0 +1,32 @@
+{{define "content"}}
+<h1>Stores</h1>
+<form method="post" action="/stores" class="card row">
+  <label class="grow">Name <input type="text" name="name" value="{{.Name}}" required placeholder="e.g. Trader Joe's"></label>
+  <label class="grow">Location <input type="text" name="location" value="{{.Location}}" placeholder="optional"></label>
+  <button class="btn primary" type="submit">Add store</button>
+</form>
+{{if .Stores}}
+<div class="card">
+<table>
+  <thead><tr><th>Store</th><th>Location</th><th class="num">Purchases</th><th></th></tr></thead>
+  <tbody>
+  {{range .Stores}}
+    <tr>
+      <td><i class="swatch {{index $.Slots .ID}}"></i><a href="/purchases?store={{.ID}}">{{.Name}}</a></td>
+      <td class="muted">{{.Location}}</td>
+      <td class="num">{{.PurchaseCount}}</td>
+      <td class="actions">
+        <a href="/stores/{{.ID}}/edit">Edit</a>
+        {{if eq .PurchaseCount 0}}
+        <form method="post" action="/stores/{{.ID}}/delete" class="inline" data-confirm="Delete {{.Name}}?">
+          <button class="link danger" type="submit">Delete</button>
+        </form>
+        {{end}}
+      </td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+</div>
+{{end}}
+{{end}}
